@@ -224,6 +224,7 @@ void Cmd_Restart(CConParser* pParser);
 void Cmd_QuitApplication(CConParser* pParser);
 
 void Cmd_Echo(void);
+void Cmd_Exec(void);
 void Cmd_CreateChannel(void);
 void Cmd_LoadPlugin(void);
 void Cmd_SetBanner(void);

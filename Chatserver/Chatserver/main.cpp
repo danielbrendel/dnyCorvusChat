@@ -334,6 +334,10 @@ bool AddCommands(void)
 		return false;
 	}
 
+	if (!AC_ADD("exec", "Execute a script file", &Cmd_Exec)) {
+		return false;
+	}
+
 	if (!AC_ADD("createchannel", "Create a channel", &Cmd_CreateChannel)) {
 		return false;
 	}
@@ -357,6 +361,7 @@ bool InitializeComponents(void)
 
 	//Setup config manager
 	g_Objects.oConfigInt.SetUnknownExpressionInformer(&ConfigUnknownExpressionHandler);
+	g_Objects.oConfigInt.SetScriptDirectory(std::string(g_GlobalVars.szAppPath) + "scripts\\");
 	
 	//Register CVars
 	if (!RegisterCVars()) {
@@ -375,7 +380,7 @@ bool InitializeComponents(void)
 	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, "Commands added\n");
 
 	//Execute preinit config
-	g_Objects.oConfigInt.Execute("scripts\\preinit.cfg");
+	g_Objects.oConfigInt.Execute("preinit.cfg");
 
 	//Check for plugin event functions
 	for (PLUGINID pid = 0; pid < g_Objects.Plugins.GetPluginCount(); pid++) {
@@ -396,7 +401,7 @@ bool InitializeComponents(void)
     }
 	
 	//Execute main config
-	g_Objects.oConfigInt.Execute("scripts\\main.cfg");
+	g_Objects.oConfigInt.Execute("main.cfg");
 
 	//Create log file if desired
 	if (g_GlobalVars.pLogToDisc->iValue) {
@@ -519,9 +524,9 @@ bool InitializeComponents(void)
 	(g_Objects.MOTD.Reload(g_GlobalVars.szMOTD)) ? ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, "MOTD content loaded from: %s\n", g_GlobalVars.szMOTD) : ConsolePrint(FOREGROUND_RED, "Could not load MOTD content from: %s\n", g_GlobalVars.szMOTD);
 
 	//Execute other script files
-	g_Objects.oConfigInt.Execute("scripts\\channels.cfg"); //For channel specific issues
-	g_Objects.oConfigInt.Execute("scripts\\plugins.cfg"); //For plugin issues
-	g_Objects.oConfigInt.Execute("scripts\\userconfig.cfg"); //For all other configurations of the admin
+	g_Objects.oConfigInt.Execute("channels.cfg"); //For channel specific issues
+	g_Objects.oConfigInt.Execute("plugins.cfg"); //For plugin issues
+	g_Objects.oConfigInt.Execute("userconfig.cfg"); //For all other configurations of the admin
 
 	//Check for plugin event functions
 	for (PLUGINID pid = 0; pid < g_Objects.Plugins.GetPluginCount(); pid++) {

@@ -3266,6 +3266,17 @@ void Cmd_Echo(void)
 //======================================================================
 
 //======================================================================
+void Cmd_Exec(void)
+{
+	//Execute a script file
+
+	std::string szScriptFile = g_Objects.oConfigInt.ExpressionItemValue(1);
+
+	g_Objects.oConfigInt.Execute(szScriptFile);
+}
+//======================================================================
+
+//======================================================================
 void Cmd_CreateChannel(void)
 {
 	//Create a channel
@@ -3297,6 +3308,8 @@ void Cmd_LoadPlugin(void)
 
 	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, "Loading plugin \"%s\"... ", szArg1.c_str());
 
+	std::string szFullPluginPath = std::string(g_GlobalVars.szAppPath) + std::string(szArg1);
+	
 	(g_Objects.Plugins.LoadPlugin(szArg1.c_str(), bManually)) ? ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, "Done\n") : ConsolePrint(FOREGROUND_RED, "Failed\n");
 }
 //======================================================================
