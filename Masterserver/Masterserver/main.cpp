@@ -7,7 +7,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.2
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -184,7 +184,7 @@ int main(int argc, char *argv[])
 
     SetConsoleTitleA(PROGRAM_NAME);
 
-	//Handle mutex stuff
+	//Handle mutex setup
 
     HANDLE hMutex = CreateMutexA(0, FALSE, PROGRAM_NAME);
     if (!hMutex) {

@@ -6,7 +6,7 @@
 //======================================================================
 plugin_result CCSAPI OnServerInitialize_Post(bool* pbRetValue)
 {
-	//Called after engine has processed its stuff
+	//Called after engine has finished its startup routine
 	
 	g_pEngFuncs->OUT_ConsolePrint("OnServerInitialize_Post called\n");
 

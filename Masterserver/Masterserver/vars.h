@@ -12,7 +12,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.2
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -22,7 +22,7 @@
 //======================================================================
 #define PROGRAM_NAME "CorvusChat Masterserver"
 #define PROGRAM_SHORTCUT "CCM"
-#define PROGRAM_VERSION "0.2"
+#define PROGRAM_VERSION "1.0"
 #define PROGRAM_AUTHOR "Daniel Brendel"
 #define PROGRAM_CONTACT "dbrendel1988@gmail.com"
 #define PROGRAM_WEBSITE "https://github.com/danielbrendel/"

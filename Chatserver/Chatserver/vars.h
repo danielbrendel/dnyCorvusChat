@@ -20,7 +20,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.5
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -30,7 +30,7 @@
 //======================================================================
 #define PROGRAM_NAME "CorvusChat Chatserver"
 #define PROGRAM_SHORTCUT "CCS"
-#define PROGRAM_VERSION "0.5"
+#define PROGRAM_VERSION "1.0"
 #define PROGRAM_AUTHOR "Daniel Brendel"
 #define PROGRAM_CONTACT "dbrendel1988@gmail.com"
 #define PROGRAM_WEBSITE "https://github.com/danielbrendel/"
@@ -41,8 +41,8 @@
 #define PLATFORM "x86"
 #endif
 
-#define VF_SERVERVERSION 0, 5
-#define VF_INTERFACEVERSION 0, 5
+#define VF_SERVERVERSION 1, 0
+#define VF_INTERFACEVERSION 1, 0
 
 #define CONSOLE_TITLE PROGRAM_NAME " \"%s\" (%d/%d)"
 

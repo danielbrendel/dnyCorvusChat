@@ -10,7 +10,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.5
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -131,7 +131,7 @@ public:
 	bool SockClose(clientinfo_s* pClient, const char* pszReason);
 	void FreeClients(void);
 
-	void CalculateStuff(void);
+	void ProcessClients(void);
 
 	void CheckClientPing(CLIENTID id, BYTE ucPingValue);
 

@@ -7,7 +7,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.5
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -167,7 +167,7 @@ bool CUserMsg::MessageEnd(CClientSocket* pSocket)
 		bResult = pSocket->BroadCast(pvuMsgBuf, dwuMsgPos, g_GlobalVars.pSendType->iValue == 0);
 	}
 
-	//Free and clear stuff.
+	//Free memory and clear data
 	free(pvuMsgBuf);
 	dwuMsgPos = 0;
 	gidCurRecv = 0;

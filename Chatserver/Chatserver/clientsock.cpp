@@ -7,7 +7,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.5
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -277,7 +277,7 @@ bool CClientSocket::WaitForClients(void)
 		return false;
 	}
 
-	//Initialize antiflood stuff
+	//Initialize antiflood data
 	vClients[vClients.size()-1]->antiflood.dwCur = GetTickCount();
 	vClients[vClients.size()-1]->antiflood.dwLast = GetTickCount();
 	vClients[vClients.size()-1]->antiflood.wDataCounter = 0;
@@ -405,9 +405,9 @@ void CClientSocket::FreeClients(void)
 //======================================================================
 
 //======================================================================
-void CClientSocket::CalculateStuff(void)
+void CClientSocket::ProcessClients(void)
 {
-	//Calculate ping, check how long a client has not logged in and calculate antiflood stuff
+	//Calculate ping, check how long a client has not logged in and process antiflooding
 
 	if (!bReady)
 		return;

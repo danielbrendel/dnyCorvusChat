@@ -8,7 +8,7 @@
 #include <winsock.h>
 
 //CorvusChat Server Plugin SDK header (C/C++)
-//Current interface version: v0.5
+//Current interface version: v1.0
 
 //======================================================================
 #define CMD_STDOUT_PREFIX "\t" //Use this for user feedback of console commands as prefix
@@ -305,8 +305,8 @@ struct eventfuncs_s {
 };
 
 struct plugin_eventtable_s {
-    eventfuncs_s events_pre; //Called before engine processes its stuff
-    eventfuncs_s events_post; //called after engine processes its stuff
+    eventfuncs_s events_pre; //Called before engine processes its routine
+    eventfuncs_s events_post; //called after engine processes its routine
 };
 
 struct plugininfos_s {

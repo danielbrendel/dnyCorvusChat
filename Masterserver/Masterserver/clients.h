@@ -8,7 +8,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.2
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 

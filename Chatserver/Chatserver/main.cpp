@@ -10,7 +10,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.5
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -567,7 +567,7 @@ void ProcessComponents(void)
     }
 
 	//Handle socket component
-	g_Objects.ClientSock.CalculateStuff();
+	g_Objects.ClientSock.ProcessClients();
 	g_Objects.ClientSock.ProcessMessages();
 	g_Objects.ClientSock.WaitForClients();
 	g_Objects.ClientSock.RecieveData();

@@ -6,7 +6,7 @@
 
 	Developed by Daniel Brendel
 
-	Version: 0.2
+	Version: 1.0
 	Visit: https://github.com/danielbrendel
 	Mail dbrendel1988@gmail.com
 
@@ -146,7 +146,7 @@ bool CUserMsg::MessageEnd(CClient* pSocket)
 
 	bool bResult = pSocket->SendBuf(gidCurRecv, (const unsigned char*)pvuMsgBuf, dwuMsgPos);
 
-	//Free and clear stuff.
+	//Free memory and clear data
 	free(pvuMsgBuf);
 	dwuMsgPos = 0;
 	gidCurRecv = 0;

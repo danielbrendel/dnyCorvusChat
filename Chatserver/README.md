@@ -1,7 +1,7 @@
 # CorvusChat (dnyCorvusChat) - Chat Server component
 
 Developer: Daniel Brendel\
-Version: 0.5\
+Version: 1.0\
 License: The MIT License\
 Contact: dbrendel1988(at)gmail(dot)com\
 Visit: https://github.com/danielbrendel/
@@ -10,8 +10,8 @@ Visit: https://github.com/danielbrendel/
 This product is the chat server component of the CorvusChat service product. It allowes you
 to create your own chat server for using in a network (LAN, Internet). You can control it
 via the console interface, config scripting and RCON. Users can chat in channels and perform
-private conversations. This component features all basic required stuff like MOTD, banlist
-and general server management (server password, maximum allowed users/channels, force a
+private conversations. This component features all basic required functionality like MOTD,
+banlist and general server management (server password, maximum allowed users/channels, forced
 client version, client admin login, etc.). Also you can extend the server functionallity 
 with the integrated plugin engine, which works via native DLLs. The component is also able
 to update its own program executable and the readme.txt file. To get a general feature

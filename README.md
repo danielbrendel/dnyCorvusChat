@@ -2,7 +2,7 @@
 
 Developer: Daniel Brendel\
 Contact: dbrendel1988(at)gmail(dot)com\
-Version: Chatserver v0.5 and Masterserver v0.2\
+Version: Chatserver v1.0 and Masterserver v1.0\
 Platforms: Windows x64 and x86 native\
 License: The MIT License
 
