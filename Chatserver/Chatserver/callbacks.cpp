@@ -2610,6 +2610,7 @@ void Cmd_Status(CConParser* pParser)
 	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Log Client actions: %d\n", g_GlobalVars.pLogClientActions->iValue);
 	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Output log prefix: %d\n", g_GlobalVars.pOutputPrefix->iValue);
 	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Ping timeout value: %d\n", g_GlobalVars.pPingTimeout->iValue);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Ping delay value: %d\n", g_GlobalVars.pPingDelay->iValue);
 }
 //======================================================================
 
