@@ -1694,6 +1694,7 @@ void CDH_GetClientInfo(DWORD dwClientID, const void* pBuffer, DWORD dwBufSize)
 	cli.bGhost = pTarget->bGhost;
 	cli.bIsAdmin = pTarget->bIsAdmin;
 	cli.bPutInServ = pTarget->bHasLoggedIn;
+	cli.bIsBot = pTarget->bIsBot;
 	cli.clId = ENG_GetClientId(pTarget);
 	strcpy_s(cli.szClanTag, pTarget->userinfo.szClanTag);
 	strcpy_s(cli.szClient, pTarget->userinfo.szClient);
@@ -1701,7 +1702,7 @@ void CDH_GetClientInfo(DWORD dwClientID, const void* pBuffer, DWORD dwBufSize)
 	strcpy_s(cli.szEmail, pTarget->userinfo.szEmail);
 	strcpy_s(cli.szFullname, pTarget->userinfo.szFullName);
 	strcpy_s(cli.szName, pTarget->userinfo.szName);
-	*(DWORD*)&cli.ucaAddress[0] = (pClient->bIsAdmin) ? pTarget->saddr.sin_addr.S_un.S_addr : INADDR_ANY; //Only admins can see IP addresses
+	*(DWORD*)&cli.ucaAddress[0] = (pClient->bIsAdmin) ? pTarget->saddr.sin_addr.S_un.S_addr : INADDR_ANY; //Only admins are allowed to see IP addresses
 	cli.uiPingValue = pTarget->ping.actualPing;
 
 	if (g_Objects.UserMsg.MessageBegin(g_Objects.UserMsg.GetMessageByName("ClientInfo"), dwClientID, ST_USER)) {
