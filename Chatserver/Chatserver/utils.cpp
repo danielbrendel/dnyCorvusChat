@@ -372,17 +372,21 @@ BOOL RestartProgram(VOID)
 	#define BATCH_NAME_VAR "%0"
 
 	static const char szBatchContent[] = {
-		"rem CorvusChat Chatserver restart script\r\n" //Just a comment
+		"rem CorvusChat Chatserver restart script\r\n" //Comment header
 		"@echo off\r\n" //Disable printing of the current path 
 		"cls\r\n" //Clear console window content
 		"taskkill /PID %d /F\r\n" //Terminate the owning process
-		"start \"\" \"%sCorvusChat_%s.exe\"\r\n" //Restart the program
+		"start \"\" \"%s\"\r\n" //Restart the program
 		"del %s\r\n" //Delete this batch script
 	};
 
+	char szExecutableName[MAX_PATH] = {0};
 	char szTempDir[MAX_PATH] = {0};
 	char g_szBatchFullFileName[MAX_PATH] = {0};
 
+	//Get full filename of program executable
+	GetModuleFileNameA(NULL, szExecutableName, sizeof(szExecutableName));
+	
 	//Get temp directory
 	if (!GetTempPathA(sizeof(szTempDir), szTempDir))
 		return FALSE;
@@ -397,9 +401,9 @@ BOOL RestartProgram(VOID)
 
 	//Format script code
 	char szFmtScript[2048] = {0};
-	sprintf_s(szFmtScript, szBatchContent, dwOwnerPid, g_GlobalVars.szAppPath, PLATFORM, BATCH_NAME_VAR);
+	sprintf_s(szFmtScript, szBatchContent, dwOwnerPid, szExecutableName, BATCH_NAME_VAR);
 
-	//Create batch script on disc (current directory)
+	//Create batch script
 
 	std::ofstream hFile;
 	hFile.open(g_szBatchFullFileName);
@@ -409,7 +413,7 @@ BOOL RestartProgram(VOID)
 	hFile.write(szFmtScript, strlen(szFmtScript));
 	hFile.close();
 
-	//Run it
+	//Run the batch script
 	return (int)ShellExecuteA(0, "open", g_szBatchFullFileName, NULL, g_GlobalVars.szAppPath, SW_SHOWNORMAL) > 32;
 }
 //======================================================================
