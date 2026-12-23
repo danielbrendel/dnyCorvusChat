@@ -46,7 +46,7 @@
 
 #define CONSOLE_TITLE PROGRAM_NAME " \"%s\" (%d/%d)"
 
-#define CONCOMMAND_AMOUNT 26 //Amount of commands, must be updated when changing g_ConCommands
+#define CONCOMMAND_AMOUNT 27 //Amount of commands, must be updated when changing g_ConCommands
 #define CDHANDLERS_AMOUNT 26 //Amount of client data handlers, must be updated when changing g_CdHandlers
 
 #define CMD_STDOUT_PREFIX "\t"

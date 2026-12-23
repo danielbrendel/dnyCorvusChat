@@ -2757,6 +2757,60 @@ void Cmd_ListClients(CConParser* pParser)
 //======================================================================
 
 //======================================================================
+void Cmd_ClientDetails(CConParser* pParser)
+{
+	//List details of a specific client
+
+	const char* pszUser = pParser->GetArgument(1);
+	if (!pszUser) {
+		ConsolePrint(FOREGROUND_RED, CMD_STDOUT_PREFIX "Please specify a user ID\n");
+		return;
+	}
+
+	CLIENTID clientId = (CLIENTID)atoi(pszUser);
+
+	clientinfo_s* pClient = ENG_GetClientById(clientId - 1);
+	if (!pClient) {
+		ConsolePrint(FOREGROUND_RED, CMD_STDOUT_PREFIX "Client with ID #%d not found\n", clientId);
+		return;
+	}
+	
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "User: %s (#%d)\n", pClient->userinfo.szName, clientId);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Address: %s (%d)\n", AddressToString(pClient->saddr.sin_addr.S_un.S_addr), pClient->hSocket);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Client: %s\n", pClient->userinfo.szClient);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Clantag: %s\n", pClient->userinfo.szClanTag);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Fullname: %s\n", pClient->userinfo.szFullName);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "E-Mail: %s\n", pClient->userinfo.szEmail);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Country: %s\n", pClient->userinfo.szCountry);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Logged in: %d\n", pClient->bHasLoggedIn);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Is admin: %d\n", pClient->bIsAdmin);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Uses ghostmode: %d\n", pClient->bGhost);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Is bot: %d\n", pClient->bIsBot);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Ping amount: %d\n", pClient->ping.pingAmount);
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Ping value: %d\n", pClient->ping.actualPing);
+
+	char szChanNames[2048];
+	memset(szChanNames, 0x00, sizeof(szChanNames));
+
+	for (CHANNELAMOUNT i = 0; i < ENG_GetChannelCount(); i++) {
+		channel_s* pChannel = ENG_GetChannelById(i);
+		if (pChannel) {
+			for (CHUSERID j = 0; j < (CHUSERID)pChannel->vUsers.size(); j++) {
+				if ((pChannel->vUsers[j]) && (pChannel->vUsers[j]->pClient == pClient)) {
+					strcat_s(szChanNames, pChannel->szName);
+					strcat_s(szChanNames, " ");
+				}
+			}
+		}
+	}
+
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, CMD_STDOUT_PREFIX "Channels: %s\n", szChanNames);
+
+	ConsolePrint(CONSOLE_ATTRIBUTE_DEFAULT, "\n");
+}
+//======================================================================
+
+//======================================================================
 void Cmd_ListChannels(CConParser* pParser)
 {
 	//List all existing channels

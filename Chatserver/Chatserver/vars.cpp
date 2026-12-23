@@ -37,6 +37,7 @@ concommand_s g_ConCommands[CONCOMMAND_AMOUNT] = { //ConCommands
 	{"channelmsg", "<channel> <message> Sends a server notice message to the channel", Cmd_ChannelServerNotice},
 	{"clientmsg", "<client> <message> Sends a server notice message to the client", Cmd_ClientServerNotice},
 	{"listusers", "Lists all connected clients", Cmd_ListClients},
+	{"userdetails", "Lists detailed information about a specific user", Cmd_ClientDetails},
 	{"listchannels", "Lists all created channels", Cmd_ListChannels},
 	{"listchannelusers", "<channel> Lists all users of a channel", Cmd_ListChanUsers},
 	{"createchannel", "<name> <topic> <password> <auth_password> <max_users> Creates a new channel", Cmd_CreateChannel},

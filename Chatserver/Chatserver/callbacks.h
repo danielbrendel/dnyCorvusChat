@@ -204,6 +204,7 @@ void Cmd_BroadcastServerNotice(CConParser* pParser);
 void Cmd_ChannelServerNotice(CConParser* pParser);
 void Cmd_ClientServerNotice(CConParser* pParser);
 void Cmd_ListClients(CConParser* pParser);
+void Cmd_ClientDetails(CConParser* pParser);
 void Cmd_ListChannels(CConParser* pParser);
 void Cmd_ListChanUsers(CConParser* pParser);
 void Cmd_CreateChannel(CConParser* pParser);
